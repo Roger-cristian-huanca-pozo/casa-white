@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mockups - App Veterinaria</title>
+  <style>
+    /* Reset mínimo */
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+    body{margin:0;background:#0f1724;color:#0b1220}
+
+    /* Contenedor general */
+    .stage{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .phone{width:360px;height:780px;background:#fff;border-radius:28px;box-shadow:0 20px 40px rgba(2,6,23,0.6);overflow:hidden;position:relative}
+
+    /* Barra superior simulada */
+    .nav{height:64px;display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,#4f46e5,#06b6d4);color:white}
+    .nav .logo{font-weight:700}
+
+    /* Pantallas (mockups) */
+    .screen{padding:20px;display:none;height:calc(100% - 64px);overflow:auto}
+    .screen.active{display:block}
+
+    h1{margin:6px 0 18px;font-size:20px}
+    label{display:block;font-size:12px;color:#333;margin-bottom:6px}
+    .input{width:100%;padding:12px;border-radius:10px;border:1px solid #e6e9ef;margin-bottom:12px}
+    .btn{display:inline-block;padding:12px 16px;border-radius:12px;background:#06b6d4;color:white;border:none;cursor:pointer;text-align:center}
+    .btn.secondary{background:#e6e9ef;color:#0b1220}
+
+    /* Lista de tarjetas */
+    .card-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .card{background:#fafafa;padding:12px;border-radius:12px;border:1px solid #eee}
+    .card h3{margin:0 0 6px;font-size:14px}
+    .chip{display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;background:#f0f9ff;border:1px solid #d1e8ff}
+
+    /* Formulario de cita */
+    .row{display:flex;gap:8px}
+    .row .input{flex:1}
+
+    /* Pie con navegación rápida */
+    .footer{position:absolute;left:0;right:0;bottom:0;padding:12px 20px;background:rgba(255,255,255,0.95);display:flex;justify-content:space-between;gap:8px}
+    .footer .small{font-size:12px;color:#475569;align-self:center}
+
+    /* Pequeños estilos responsivos */
+    @media (max-width:420px){.phone{width:320px;height:720px}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone">
+      <div class="nav">
+        <div class="logo">VeteriApp 🐾</div>
+        <div style="margin-left:auto;font-size:13px;opacity:0.95">Mockups HTML</div>
+      </div>
+
+      <!-- LOGIN SCREEN -->
+      <section id="login" class="screen active">
+        <h1>Iniciar sesión</h1>
+        <p style="margin:0 0 12px;color:#374151;font-size:13px">Accede para ver las mascotas y citas</p>
+        <label for="u">Correo o usuario</label>
+        <input id="u" class="input" placeholder="ej. juan@correo.com">
+        <label for="p">Contraseña</label>
+        <input id="p" class="input" type="password" placeholder="********">
+        <button class="btn" onclick="go('home')">Iniciar sesión</button>
+        <button class="btn secondary" style="margin-left:8px" onclick="go('signup')">Crear cuenta</button>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid #f1f5f9">
+        <p style="font-size:13px;color:#64748b">¿Quieres probar prototipo? Usa estos mockups:</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn secondary" onclick="go('pets')">Ver mascotas</button>
+          <button class="btn secondary" onclick="go('appointments')">Citas</button>
+        </div>
+      </section>
+
+      <!-- SIGNUP SCREEN -->
+      <section id="signup" class="screen">
+        <h1>Crear cuenta</h1>
+        <label>Nombre completo</label>
+        <input class="input" placeholder="Nombre y apellido">
+        <label>Correo</label>
+        <input class="input" placeholder="correo@ejemplo.com">
+        <label>Contraseña</label>
+        <input class="input" placeholder="Crear contraseña">
+        <button class="btn" onclick="go('home')">Crear cuenta</button>
+      </section>
+
+      <!-- HOME / DASHBOARD -->
+      <section id="home" class="screen">
+        <h1>Inicio</h1>
+        <p style="margin:0 0 12px;color:#374151;font-size:13px">Resumen rápido</p>
+        <div class="card-list">
+          <div class="card">
+            <h3>Próxima cita</h3>
+            <p style="margin:6px 0 8px;font-size:13px">Lun 23 Sep - 10:00</p>
+            <span class="chip">Perro - Vacunación</span>
+          </div>
+          <div class="card">
+            <h3>Pacientes</h3>
+            <p style="margin:6px 0 8px;font-size:13px">12 mascotas registradas</p>
+            <span class="chip">Ver Todo</span>
+          </div>
+          <div class="card">
+            <h3>Mensajes</h3>
+            <p style="margin:6px 0 8px;font-size:13px">2 mensajes nuevos</p>
+            <span class="chip">Responder</span>
+          </div>
+          <div class="card">
+            <h3>Historial</h3>
+            <p style="margin:6px 0 8px;font-size:13px">Última visita: 02 Sep</p>
+            <span class="chip">Detalles</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PETS LIST -->
+      <section id="pets" class="screen">
+        <h1>Mascotas</h1>
+        <p style="margin:0 0 12px;color:#374151;font-size:13px">Lista de pacientes</p>
+        <div class="card-list">
+          <div class="card" onclick="openPet('Rex')" style="cursor:pointer">
+            <h3>Rex</h3>
+            <p style="margin:6px 0 8px;font-size:13px">Perro, 4 años</p>
+            <span class="chip">Dueño: Ana</span>
+          </div>
+          <div class="card" onclick="openPet('Misu')" style="cursor:pointer">
+            <h3>Misu</h3>
+            <p style="margin:6px 0 8px;font-size:13px">Gato, 2 años</p>
+            <span class="chip">Dueño: Luis</span>
+          </div>
+          <div class="card" onclick="openPet('Nala')" style="cursor:pointer">
+            <h3>Nala</h3>
+            <p style="margin:6px 0 8px;font-size:13px">Perro, 6 meses</p>
+            <span class="chip">Dueño: Carla</span>
+          </div>
+          <div class="card">
+            <h3>+ Agregar</h3>
+            <p style="margin:6px 0 8px;font-size:13px">Registrar nueva mascota</p>
+            <span class="chip">Nuevo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PET DETAILS (SIMPLE MOCKUP) -->
+      <section id="petDetail" class="screen">
+        <h1 id="petTitle">Nombre mascota</h1>
+        <p style="margin:0 0 12px;color:#374151;font-size:13px">Ficha rápida</p>
+        <div style="background:#fbfcff;padding:12px;border-radius:12px;border:1px solid #eef6ff">
+          <p style="margin:6px 0"><strong>Edad:</strong> 4 años</p>
+          <p style="margin:6px 0"><strong>Especie:</strong> Perro</p>
+          <p style="margin:6px 0"><strong>Dueño:</strong> Ana</p>
+        </div>
+        <div style="height:12px"></div>
+        <button class="btn" onclick="go('appointments')">Agendar cita</button>
+      </section>
+
+      <!-- APPOINTMENTS / BOOKING -->
+      <section id="appointments" class="screen">
+        <h1>Agendar cita</h1>
+        <label>Selecciona mascota</label>
+        <select class="input">
+          <option>Rex</option>
+          <option>Misu</option>
+          <option>Nala</option>
+        </select>
+        <div class="row">
+          <div style="flex:1">
+            <label>Fecha</label>
+            <input class="input" type="date">
+          </div>
+          <div style="flex:1">
+            <label>Hora</label>
+            <input class="input" type="time">
+          </div>
+        </div>
+        <label>Motivo</label>
+        <input class="input" placeholder="Chequeo general / Vacunación">
+        <button class="btn" onclick="alert('Cita creada (mockup)');go('home')">Confirmar cita</button>
+      </section>
+
+      <!-- FOOTER: navegación rápida -->
+      <div class="footer">
+        <div class="small">Prototipo - App Veterinaria</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn secondary" onclick="go('home')">Inicio</button>
+          <button class="btn secondary" onclick="go('pets')">Mascotas</button>
+          <button class="btn secondary" onclick="go('appointments')">Citas</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Función simple para mostrar la pantalla deseada
+    function go(id){
+      // Oculta todas
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      // Muestra la pedida
+      const el = document.getElementById(id);
+      if(el) el.classList.add('active');
+      // Si se abre detalle, actualiza título según selección
+    }
+
+    // Abrir detalle de mascota
+    function openPet(name){
+      document.getElementById('petTitle').textContent = name;
+      go('petDetail');
+    }
+
+    // Atajos para probar: L = login, H = home, P = pets, A = appointments
+    document.addEventListener('keydown', e=>{
+      const k = e.key.toLowerCase();
+      if(k==='l') go('login');
+      if(k==='h') go('home');
+      if(k==='p') go('pets');
+      if(k==='a') go('appointments');
+    });
+  </script>
+</body>
+</html>

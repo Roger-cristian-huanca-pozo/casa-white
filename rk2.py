@@ -34,3 +34,7 @@ k4 = f(t0 + h, y0 + h * k3)
 
 y_rk4 = y0 + (h / 6) * (k1 + 2*k2 + 2*k3 + k4)
 print(f"RK4: y(0.1) = {y_rk4:.6f}")
+
+git status // muestra el estado de los archivos
+git restore --staged <file> // deshace el git add <file>
+git restore <file> // deshace los cambios en el archivo
